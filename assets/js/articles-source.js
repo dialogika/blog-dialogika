@@ -11,6 +11,9 @@
 (function () {
   "use strict";
 
+  var script = document.currentScript;
+  var ROOT = script && script.src ? new URL("../../", script.src).href : "/";
+
   function fetchJson(url) {
     return fetch(url, { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -19,17 +22,19 @@
   }
 
   /**
-   * URL lama di articles.json memakai prefix "/blog-dialogika/blog/".
-   * Di Firebase Hosting artikel berada di "/blog/", jadi diseragamkan.
+   * Seragamkan URL artikel agar selalu mengarah ke <ROOT>blog/<slug>.html,
+   * sehingga berfungsi baik di root domain (/), subfolder (/blog-dialogika/),
+   * maupun preview lokal.
    */
   function normalizeUrls(list) {
     return (Array.isArray(list) ? list : []).map(function (article) {
-      if (
-        article &&
-        typeof article.url === "string" &&
-        article.url.indexOf("/blog-dialogika/blog/") === 0
-      ) {
-        article.url = article.url.replace("/blog-dialogika/blog/", "/blog/");
+      if (!article) return article;
+      var raw = typeof article.url === "string" ? article.url.trim() : "";
+      if (raw && !/^https?:\/\//i.test(raw)) {
+        var rel = raw.replace(/^\/?(?:blog-dialogika\/)?/, "");
+        article.url = ROOT + rel;
+      } else if (!raw && article.slug) {
+        article.url = ROOT + "blog/" + encodeURIComponent(article.slug) + ".html";
       }
       return article;
     });
@@ -57,7 +62,7 @@
           if (!articles || !articles.length) {
             return loadStatic(fallbackUrl);
           }
-          return articles;
+          return normalizeUrls(articles);
         })
         .catch(function () {
           return loadStatic(fallbackUrl);
