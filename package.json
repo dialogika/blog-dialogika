@@ -6,6 +6,8 @@
   "scripts": {
     "import:articles": "node scripts/import-to-firestore.js",
     "import:articles:dry": "node scripts/import-to-firestore.js --dry-run",
+    "import:mongodb": "node scripts/import-mongodb-to-firestore.js",
+    "import:mongodb:dry": "node scripts/import-mongodb-to-firestore.js --dry-run",
     "create:author": "node scripts/create-author-account.js",
     "deploy": "firebase deploy",
     "deploy:hosting": "firebase deploy --only hosting",
