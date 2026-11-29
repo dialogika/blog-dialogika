@@ -54,1557 +54,270 @@
       {{BREADCRUMB_JSON_LD}}
     </script>
 
-    <!-- CSS Libraries -->
-    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css" />
-    <link
-      href="../assets/css/vendor/bootstrap-icons/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../assets/fonts/gordita-fonts.css" />
-    <link rel="stylesheet" href="../assets/css/vendor/icofont.min.css" />
-    <link rel="stylesheet" href="../assets/css/plugins/lightgallery.min.css" />
-    <link rel="stylesheet" href="../assets/css/plugins/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="../assets/css/plugins/aos.css" />
-    <link rel="stylesheet" href="../assets/css/main-footer.css" />
-    <link rel="stylesheet" href="../assets/css/style.css" />
-
     <!-- =============================================
-         CUSTOM CSS
+         TAMPILAN BARU — semua di bawah penanda ini adalah tampilan artikel (UI v2).
+         scripts/apply-new-template.js memakai bagian ini untuk mengubah artikel lama.
+         Gaya isi artikel: assets/css/article-v2.css | Interaksi: assets/js/article-v2.js
          ============================================= -->
-    <style>
-      #reading-progress-bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 0%;
-        height: 4px;
-        background: linear-gradient(90deg, #1a3266, #f0a500);
-        z-index: 9999;
-        transition: width 0.1s linear;
-      }
-      .read-time-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #f0f4ff;
-        color: #1a3266;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 4px 24px;
-        border-radius: 20px;
-        border: 1px solid #d0daff;
-        margin-left: 8px;
-      }
-      .read-time-badge span {
-        list-style: none;
-      }
-      .watermark-container {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        border-radius: 8px;
-        line-height: 0;
-      }
-      .watermark-container img {
-        width: 100%;
-        display: block;
-        -webkit-user-drag: none;
-        pointer-events: none;
-        border-radius: 8px;
-      }
-      .watermark-container::after {
-        content: "";
-        position: absolute;
-        top: -60px;
-        z-index: 11;
-        width: 150px;
-        height: 180px;
-        background-image: url("../assets/images/logo/logo-outlined.png");
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        pointer-events: none;
-      }
-      .watermark-container .whatsapp-watermark {
-        position: absolute;
-        right: 14px;
-        bottom: 14px;
-        z-index: 12;
-        pointer-events: auto;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px 8px 8px;
-        border-radius: 50px;
-        background: #25d366;
-        color: #fff;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-        text-decoration: none;
-        animation: wa-bubble-pop 3.2s ease-in-out infinite;
-        transition:
-          background 0.25s ease,
-          transform 0.25s ease,
-          box-shadow 0.25s ease,
-          padding 0.25s ease;
-        border: 2px solid rgba(255, 255, 255, 0.35);
-      }
-      .watermark-container .whatsapp-watermark:hover {
-        background: #1aab52;
-        transform: translateY(-4px) scale(1.04);
-        box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
-        border-color: rgba(255, 255, 255, 0.6);
-        animation-play-state: paused;
-      }
-      .watermark-container .whatsapp-watermark::after {
-        content: "";
-        position: absolute;
-        right: 16px;
-        bottom: -6px;
-        width: 11px;
-        height: 11px;
-        background: #25d366;
-        transform: rotate(45deg);
-        border-radius: 2px;
-        transition: background 0.25s ease;
-      }
-      .watermark-container .whatsapp-watermark:hover::after {
-        background: #1aab52;
-      }
-      .watermark-container .whatsapp-watermark .wa-icon-wrap {
-        width: 28px;
-        height: 28px;
-        flex: 0 0 28px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.25s ease;
-      }
-      .watermark-container .whatsapp-watermark .wa-icon-wrap img {
-        width: 18px !important;
-        height: 18px !important;
-        flex-shrink: 0;
-        display: block;
-        object-fit: contain;
-        pointer-events: none;
-        -webkit-user-drag: none;
-        border-radius: 0;
-      }
-      .watermark-container .whatsapp-watermark .wa-number {
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.3px;
-        white-space: nowrap;
-        transition: letter-spacing 0.25s ease;
-      }
-      .watermark-container .whatsapp-watermark:hover .wa-number {
-        letter-spacing: 0.6px;
-      }
-      .highlight {
-        background: #fff3cd;
-        padding: 2px 4px;
-        border-radius: 3px;
-        font-weight: 600;
-        color: #1a3266;
-      }
-      .badge-disruptor {
-        display: inline-block;
-        background: #1a3266;
-        color: #f0a500;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        padding: 3px 9px;
-        border-radius: 4px;
-        vertical-align: middle;
-        margin: 0 3px;
-        line-height: 1.6;
-        max-width: 110px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      #article-body a {
-        color: #1a3266;
-        text-decoration: underline;
-        font-weight: 600;
-        transition: color 0.2s ease;
-      }
-      #article-body a:hover {
-        color: #f0a500;
-      }
-      #article-body a.internal-link {
-        border-bottom: 2px solid #f0a500;
-        padding-bottom: 1px;
-      }
-      .sources-area {
-        margin: 40px 0;
-      }
-      .sources-list-wrap {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .source-card-item {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 16px;
-        background: #f8fafc;
-        border: 1px solid #e0e7ff;
-        border-radius: 10px;
-        text-decoration: none;
-        transition:
-          box-shadow 0.2s ease,
-          transform 0.2s ease;
-        color: #333;
-      }
-      .source-card-item:hover {
-        box-shadow: 0 4px 16px rgba(26, 50, 102, 0.1);
-        transform: translateY(-2px);
-        color: #333;
-      }
-      .source-card-item .source-thumb {
-        flex-shrink: 0;
-        width: 56px;
-        height: 56px;
-        border-radius: 8px;
-        overflow: hidden;
-      }
-      .source-card-item .source-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .source-card-item .source-info h6 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #1a3266;
-        margin: 0 0 2px;
-      }
-      .source-card-item .source-info span {
-        font-size: 12px;
-        color: #888;
-        word-break: break-all;
-      }
-      .post-tags-area {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 30px;
-      }
-      #article-body .tags-color {
-        display: inline-block;
-        background: #0b2b6a;
-        color: #fff;
-        border-radius: 15px;
-        transition: all 0.2s ease;
-        padding: 6px 18px;
-        text-decoration: none;
-        font-size: 13px;
-      }
-      #article-body .tags-color:hover {
-        background: #163b84;
-        color: #fff;
-        text-decoration: none;
-      }
-      .key-takeaways-section {
-        background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
-        border-left: 5px solid #1a3266;
-        border-radius: 0 12px 12px 0;
-        padding: 28px 30px;
-        margin: 40px 0;
-      }
-      .key-takeaways-section .kt-title {
-        font-size: 16px;
-        font-weight: 700;
-        color: #1a3266;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        margin-bottom: 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .key-takeaways-section ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-      .key-takeaways-section ul li {
-        font-size: 14px;
-        color: #333;
-        padding: 7px 0;
-        border-bottom: 1px dashed #c5d0f0;
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .key-takeaways-section ul li:last-child {
-        border-bottom: none;
-      }
-      .key-takeaways-section ul li::before {
-        content: "→";
-        color: #1a3266;
-        font-weight: 700;
-        flex-shrink: 0;
-        margin-top: 1px;
-      }
-      .faq-section {
-        margin: 40px 0;
-      }
-      .faq-section .faq-title {
-        font-size: 18px;
-        font-weight: 700;
-        color: #1a3266;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #f0a500;
-        display: inline-block;
-      }
-      .faq-item {
-        border: 1px solid #e0e7ff;
-        border-radius: 10px;
-        margin-bottom: 12px;
-        overflow: hidden;
-        transition: box-shadow 0.2s ease;
-      }
-      .faq-item:hover {
-        box-shadow: 0 4px 16px rgba(26, 50, 102, 0.1);
-      }
-      .faq-question {
-        width: 100%;
-        background: #fff;
-        border: none;
-        padding: 16px 20px;
-        text-align: left;
-        font-size: 14px;
-        font-weight: 700;
-        color: #1a3266;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        transition: background 0.2s ease;
-      }
-      .faq-question:hover {
-        background: #f0f4ff;
-      }
-      .faq-question .faq-icon {
-        font-size: 20px;
-        font-weight: 400;
-        color: #f0a500;
-        flex-shrink: 0;
-        transition: transform 0.3s ease;
-        line-height: 1;
-      }
-      .faq-question.open .faq-icon {
-        transform: rotate(45deg);
-      }
-      .faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(-6px);
-        transition:
-          max-height 420ms cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 250ms ease,
-          transform 250ms ease;
-        padding: 0 20px 0;
-        font-size: 14px;
-        color: #555;
-        line-height: 1.7;
-        background: #fff;
-        border-top: 1px solid #e0e7ff;
-        border-top-color: rgba(224, 231, 255, 0);
-      }
-      .faq-answer.open {
-        max-height: 420px;
-        opacity: 1;
-        transform: translateY(0);
-        padding: 12px 20px 16px;
-        border-top-color: #e0e7ff;
-      }
-      .engagement-bar {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 20px 24px;
-        background: #fff;
-        border: 1px solid #e0e7ff;
-        border-radius: 14px;
-        margin: 36px 0;
-        box-shadow: 0 2px 12px rgba(26, 50, 102, 0.07);
-      }
-      .engagement-label {
-        font-size: 13px;
-        color: #888;
-        flex-grow: 1;
-      }
-      .copy-toast {
-        display: none;
-        position: fixed;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: #1a3266;
-        color: #fff;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 10px 24px;
-        border-radius: 50px;
-        z-index: 9999;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        animation: fadeInUp 0.3s ease;
-      }
-      .copy-toast.show {
-        display: block;
-      }
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateX(-50%) translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(-50%) translateY(0);
-        }
-      }
-      .article-h1 {
-        font-size: 28px;
-        font-weight: 800;
-        color: #1a1a2e;
-        line-height: 1.4;
-        margin-bottom: 16px;
-        margin-top: 8px;
-      }
-      .blockquote-box cite {
-        font-size: 13px;
-        color: #888;
-        font-style: normal;
-        display: block;
-        margin-top: 8px;
-      }
-      .header-bottom-area .col-lg-8 {
-        display: flex;
-        justify-content: flex-end;
-      }
-      .h2-image-container {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        border-radius: 10px;
-        line-height: 0;
-        margin: 16px 0 24px;
-      }
-      .h2-image-container img.h2-section-img {
-        width: 100%;
-        display: block;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 10px;
-        -webkit-user-drag: none;
-        pointer-events: none;
-      }
-      .h2-image-container::after {
-        content: "";
-        position: absolute;
-        top: -60px;
-        left: 0;
-        z-index: 11;
-        width: 150px;
-        height: 180px;
-        background-image: url("../assets/images/logo/logo-outlined.png");
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        pointer-events: none;
-      }
-      .header-inline-search {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 8px;
-        margin-left: 20px;
-      }
-      .header-inline-search__input {
-        width: 220px;
-        height: 45px;
-        border-radius: 5px;
-        border: 1px solid #f4f4f4;
-        padding: 0 14px;
-        background: #fff;
-        font-size: 14px;
-        outline: none;
-        transition: all 0.2s ease;
-      }
-      .header-inline-search__input:focus {
-        border-color: #0b2b6a;
-      }
-      .header-inline-search__button {
-        height: 45px;
-        width: 45px;
-        min-width: 45px;
-        border-radius: 5px;
-        border: 0;
-        background: #f4f4f4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        transition: all 0.2s ease;
-      }
-      .header-inline-search__button:hover {
-        opacity: 0.7;
-      }
-      .header-inline-search__button img {
-        width: 18px;
-        height: 18px;
-        object-fit: contain;
-        filter: none;
-      }
-      .tgAbout-me {
-        width: 100%;
-        text-align: center;
-        padding: 40px 30px;
-        background-color: #0b2b6a;
-        border-radius: 7px;
-        color: #fff;
-        box-shadow: 0px 9px 16px -6px rgba(114, 4, 207, 1);
-      }
-      .tgAbout-thumb {
-        margin: 0 0 30px;
-      }
-      .tgAbout-thumb img {
-        border-radius: 50%;
-        max-height: 200px;
-        border-width: 2px;
-        border-color: #fff;
-      }
-      .tgAbout-info .intro {
-        font-size: 16px;
-        line-height: 1.2;
-        margin: 0 0 7px;
-        color: #fff;
-      }
-      .tgAbout-info .intro b {
-        font-weight: 700;
-        color: #fff;
-        letter-spacing: -0.8px;
-      }
-      .tgAbout-info .designation {
-        display: block;
-        font-size: 14px;
-        text-transform: uppercase;
-        font-weight: 700;
-        color: #f9c72e;
-      }
-      .tgAbout-social {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 22px 0 0;
-        gap: 10px;
-      }
-      .tgAbout-social a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 46px;
-        height: 46px;
-        flex: 0 0 auto;
-        border-radius: 50%;
-        background: #fff;
-        font-size: 15px;
-        color: #0b2b6a;
-        text-decoration: none;
-        transition:
-          background-color 0.3s ease,
-          transform 0.3s ease;
-        box-shadow: 0px 10px 10px -6px rgba(114, 4, 207, 0.75) inset;
-        -webkit-box-shadow: 0px 10px 10px -6px rgba(114, 4, 207, 0.75) inset;
-        -moz-box-shadow: 0px 10px 10px -6px rgba(114, 4, 207, 0.75) inset;
-      }
-      .tgAbout-social a:hover {
-        background: #f9c72e;
-        color: #0b2b6a;
-        box-shadow: 0px -13px 11px -6px rgba(114, 4, 207, 0.75) inset;
-        -webkit-box-shadow: 0px -13px 11px -6px rgba(114, 4, 207, 0.75) inset;
-        -moz-box-shadow: 0px -13px 11px -6px rgba(114, 4, 207, 0.75) inset;
-      }
-      .tgAbout-social i {
-        font-size: 20px;
-      }
-      .social-share-area {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .social-share-area a {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        text-decoration: none;
-      }
-      .social-share-area a i:hover {
-        color: white;
-      }
-      @media (max-width: 768px) {
-        .article-h1 {
-          font-size: 22px;
-        }
-        .engagement-bar {
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-        .key-takeaways-section {
-          padding: 20px 18px;
-        }
-        .h2-image-container img.h2-section-img {
-          height: 150px;
-        }
-        .h2-image-container::after {
-          top: -40px;
-          width: 100px;
-          height: 120px;
-        }
-        .watermark-container .whatsapp-watermark {
-          right: 10px;
-          bottom: 10px;
-          padding: 6px 10px 6px 6px;
-          gap: 6px;
-        }
-        .watermark-container .whatsapp-watermark .wa-icon-wrap {
-          width: 24px;
-          height: 24px;
-          flex: 0 0 24px;
-        }
-        .watermark-container .whatsapp-watermark .wa-icon-wrap img {
-          width: 15px !important;
-          height: 15px !important;
-        }
-        .watermark-container .whatsapp-watermark .wa-number {
-          font-size: 11px;
-        }
-      }
-      @media only screen and(max-width:991px) {
-        .header-inline-search__input {
-          width: 140px;
-        }
-        .header-inline-search {
-          margin-left: 7px;
-        }
-      }
-      @media only screen and(max-width:767px) {
-        .header-inline-search {
-          margin-left: 0;
-        }
-        .header-inline-search__input {
-          width: 160px;
-        }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- CSS untuk footer bawaan (<main-footer>) -->
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap-footer-scoped.css" />
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap-icons/bootstrap-icons.css" />
+    <link rel="stylesheet" href="../assets/css/main-footer.css" />
+
+    <!-- Tailwind (UI baru) + header bersama -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="../assets/css/ui-v2.css" />
+    <link rel="stylesheet" href="../assets/css/article-v2.css" />
+  <!-- Header bersama: dialogika-header -->
+    <link rel="stylesheet" href="../assets/css/dialogika-header.css" />
   </head>
 
-  <body>
-    <!-- Reading Progress Bar -->
-    <div id="reading-progress-bar"></div>
+  <body data-article-slug="{{SLUG}}" data-article-category="{{CATEGORY}}" class="bg-surface font-body text-body-default text-on-surface antialiased">
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
 
-    <!-- Copy toast notification -->
-    <div class="copy-toast" id="copyToast">🔗 Link berhasil disalin!</div>
+    <!-- Progress bar baca -->
+    <div class="fixed top-0 left-0 w-full h-[3.5px] z-[9999] pointer-events-none" aria-hidden="true">
+      <div id="dialogika-reading-progress"></div>
+    </div>
 
     <!--======== header area =========-->
-    <header class="header">
-      <div class="header-top-area">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-3 col-md-6 col-sm-6 order-1 order-lg-1">
-              <ul class="header-top-menu-list">
-                <li><a href="#">Help</a></li>
-                <li><a href="#">Status</a></li>
-                <li><a href="#">Writers</a></li>
-              </ul>
-            </div>
-            <div class="col-lg-6 col-md-12 col-sm-12 order-3 order-lg-2">
-              <div class="header-top-contact-info">
-                <div class="header-top-single-contact-item">
-                  <div class="header-top-contact-icon">
-                    <img
-                      src="../assets/images/icons/contact-call.png"
-                      alt=""
-                      width="24"
-                    />
-                  </div>
-                  <div class="header-top-contact-text text-size-small">
-                    <a href="https://wa.me/+6285162992597">+62 851 6299 2597</a>
-                  </div>
-                </div>
-                <div class="header-top-single-contact-item">
-                  <div class="header-top-contact-icon">
-                    <img
-                      width="24"
-                      src="../assets/images/icons/contact-email.png"
-                      alt=""
-                    />
-                  </div>
-                  <div class="header-top-contact-text">
-                    <a href="mailto:admin@dialogika.co">admin@dialogika.co</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 order-2 order-lg-3">
-              <div class="header-top-right-side">
-                <p>Indonesia</p>
-                <div class="wayder">
-                  <span class="wayder-icon">
-                    <img
-                      width="24"
-                      src="../assets/images/icons/wayder.png"
-                      alt=""
-                    />
-                  </span>
-                  <span class="wayder-text">28° C</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-mid-area">
-        <div class="container">
-          <div class="row align-items-center">
-            <div class="col-lg-3 col-md-2 col-5">
-              <div class="logo">
-                <a href="../index.html">
-                  <img src="../assets/images/logo/logo.png" alt="" />
-                </a>
-              </div>
-            </div>
-            <div class="col-lg-6 col-md-6 d-md-block d-none">
-              <div class="header-add-banner text-center">
-                <a href="#">
-                  <img
-                    src="../assets/images/banners/header-add-banner.jpg"
-                    alt=""
-                  />
-                </a>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-4 col-7">
-              <div class="header-mid-right-side">
-                <form class="header-inline-search" action="#" method="get">
-                  <input
-                    type="search"
-                    name="q"
-                    id="header-search-input"
-                    class="header-inline-search__input"
-                    placeholder="Cari artikel..."
-                    autocomplete="off"
-                  />
-                  <button
-                    type="submit"
-                    class="header-inline-search__button"
-                    aria-label="Search"
-                  >
-                    <img src="../assets/images/icons/search.png" alt="" />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-bottom-area">
-        <div class="container">
-          <div class="row align-items-center">
-            <div class="col-lg-4 col-9">
-              <ul class="social-share-area mt-15 mb-15">
-                <li>
-                  <a
-                    href="https://x.com/dialogika_co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="blue-dialogika-btn-circle"
-                    ><i class="icofont-twitter"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.facebook.com/dialogika.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="blue-dialogika-btn-circle"
-                    ><i class="icofont-facebook"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.instagram.com/dialogika.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="blue-dialogika-btn-circle"
-                    ><i class="icofont-instagram"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/company/dialogika"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="blue-dialogika-btn-circle"
-                    ><i class="icofont-linkedin"></i
-                  ></a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="col-lg-8 col-3">
-              <div class="main-menu-area">
-                <nav id="navbar" class="navbar">
-                  <ul class="navbar-desktop-list">
-                    <li><a href="../index.html">Home</a></li>
-
-                    <li class="dropdown">
-                      <a href="https://www.dialogika.co/program/index.html">
-                        <span>Program</span> <i class="bi bi-chevron-down"></i>
-                      </a>
-                      <ul>
-                        <li class="dropdown">
-                          <a href="#">
-                            <span>Online</span>
-                            <i class="bi bi-chevron-right"></i>
-                          </a>
-                          <ul>
-                            <li>
-                              <a href="../program/basic-play.html"
-                                >Basic Play</a
-                              >
-                            </li>
-                            <li>
-                              <a href="../program/basic-class.html"
-                                >Basic Class
-                                <span class="badge rounded-pill text-bg-success"
-                                  >Best Buy</span
-                                >
-                              </a>
-                            </li>
-                            <li><hr /></li>
-                            <li>
-                              <a href="../program/kids-play.html">Kids Play</a>
-                            </li>
-                            <li>
-                              <a href="../program/kids-class.html"
-                                >Kids Class
-                                <span class="badge rounded-pill text-bg-success"
-                                  >Best Buy</span
-                                >
-                              </a>
-                            </li>
-                          </ul>
-                        </li>
-                        <li class="dropdown">
-                          <a href="#">
-                            <span>Offline</span>
-                            <i class="bi bi-chevron-right"></i>
-                          </a>
-                          <ul>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/first-class.html"
-                                >First Class
-                                <span class="badge rounded-pill text-bg-success"
-                                  >Best Buy</span
-                                >
-                              </a>
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/first-kids.html"
-                                >First Kids</a
-                              >
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/first-lite.html"
-                                >First Lite</a
-                              >
-                            </li>
-                            <li><hr /></li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/first-private.html"
-                                >First Private</a
-                              >
-                            </li>
-                          </ul>
-                        </li>
-                        <li><hr /></li>
-                        <li class="dropdown">
-                          <a href="#">
-                            <span>Area</span>
-                            <i class="bi bi-chevron-right"></i>
-                          </a>
-                          <ul>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/index-jogja.html"
-                                >Yogyakarta</a
-                              >
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/index-tangsel.html"
-                                >Bintaro</a
-                              >
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/index-solo.html"
-                                >Solo</a
-                              >
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/index-banjarbaru.html"
-                                >Banjarbaru</a
-                              >
-                            </li>
-                            <li>
-                              <a
-                                href="https://www.dialogika.co/program/index-surabaya.html"
-                                >Surabaya</a
-                              >
-                            </li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-
-                    <li class="dropdown">
-                      <a href="#">
-                        <span>Position</span> <i class="bi bi-chevron-down"></i>
-                      </a>
-                      <ul>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/client-manager.html"
-                          >
-                            Client Manager
-                            <span class="badge bg-success">Best</span>
-                          </a>
-                        </li>
-                        <li><hr /></li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/telemarketing.html"
-                          >
-                            Telemarketing
-                            <span class="badge bg-success">Best</span>
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/digital-marketing.html"
-                            >Digital Marketing</a
-                          >
-                        </li>
-                        <li><hr /></li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/model-talent.html"
-                          >
-                            Model Talent
-                            <span class="badge bg-success">Best</span>
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/social-media-analyst.html"
-                            >Social Media Analyst</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/content-writing.html"
-                            >Content Writing</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/design-specialist.html"
-                            >Design Specialist</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/html-writing.html"
-                            >HTML Writing</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/video-editing.html"
-                            >Video Editor</a
-                          >
-                        </li>
-                        <li><hr /></li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/people-development.html"
-                            >People Development</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/hr-generalist.html"
-                            >HR Generalist</a
-                          >
-                        </li>
-                        <li>
-                          <a
-                            href="https://www.dialogika.co/intern/recruiter-specialist.html"
-                          >
-                            Recruiter Specialist
-                            <span class="badge bg-success">Best</span>
-                          </a>
-                        </li>
-                      </ul>
-                    </li>
-
-                    <li>
-                      <a href="https://www.dialogika.co/intern/resume/"
-                        >Resume</a
-                      >
-                    </li>
-
-                    <li class="dropdown">
-                      <a href="#">
-                        <span>More</span> <i class="bi bi-chevron-down"></i>
-                      </a>
-                      <ul>
-                        <li><a href="../event/">Event</a></li>
-                        <li><a href="../about">About Us</a></li>
-                        <li><a href="../shop">Shop</a></li>
-                        <li><a href="../index.html">Blog</a></li>
-                        <li><a href="../service/">Service</a></li>
-                      </ul>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-
-              <!-- Mobile menu trigger -->
-              <div class="mobile-menu-right">
-                <div
-                  class="mobile-navigation-icon d-block d-lg-none"
-                  id="mobile-menu-trigger"
-                >
-                  <i></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
+    <dialogika-header active="artikel"></dialogika-header>
+    <script src="../assets/js/dialogika-header.js"></script>
     <!--======== End of header area =========-->
 
-    <!-- breadcrumb-area start -->
-    <div class="breadcrumb-area">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <div class="breadcrumb_box text-center">
-              <ul class="breadcrumb-list">
-                <li class="breadcrumb-item">
-                  <a href="../index.html">Home</a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a href="{{CATEGORY_URL}}">{{BREADCRUMB_CATEGORY}}</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- breadcrumb-area end -->
-
-    <div id="main-wrapper">
-      <div class="site-wrapper-reveal">
-        <!-- Blog Details Wrapper Start -->
-        <div class="blog-details-wrapper section-space--ptb_80">
-          <div class="container">
-            <div class="row row--17">
-              <!-- KOLOM KIRI — Artikel Utama -->
-              <div class="blog-details-col-8">
-                <div class="blog-details-post-wrap">
-                  <!-- FEATURED IMAGE -->
-                  <div class="watermark-container">
-                    <img
-                      src="{{FEATURED_IMAGE_URL}}"
-                      alt="{{FEATURED_IMAGE_ALT}}"
-                      width="700"
-                      height="450"
-                      loading="eager"
-                      style="
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                        border-radius: 12px;
-                      "
-                    />
-                    <a
-                      class="whatsapp-watermark"
-                      aria-label="WhatsApp +62 851 6299 2597"
-                      href="https://wa.me/+6285162992597"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <div class="wa-icon-wrap">
-                        <img
-                          src="../assets/images/icons/whatsapp.png"
-                          alt="WhatsApp"
-                          width="18"
-                          height="18"
-                        />
-                      </div>
-                      <span class="wa-number">+62 851 6299 2597</span>
-                    </a>
-                  </div>
-
-                  <div class="blog-details-post-content article-new-components">
-                    <!-- META -->
-                    <div class="blog-details-meta-box">
-                      <div class="post-meta-left-side mb-2">
-                        <div class="trending-blog-post-category">
-                          <a href="{{CATEGORY_URL}}">{{CATEGORY}}</a>
-                        </div>
-                        <div class="following-blog-post-author">
-                          By <a href="#">{{AUTHOR}}</a>
-                        </div>
-                      </div>
-                      <div class="post-mid-side mb-2">
-                        <span class="post-meta-left-side">
-                          <span class="post-date">
-                            <i class="icofont-ui-calendar"></i>
-                            <a href="#">
-                              <time datetime="{{PUBLISHED_DATE_ISO}}"
-                                >{{PUBLISHED_DATE_DISPLAY}}</time
-                              >
-                            </a>
-                          </span>
-                        </span>
-                        <span id="read-time-text">Menghitung...</span>
-                      </div>
-                    </div>
-
-                    <!-- H1 JUDUL -->
-                    <h1 class="article-h1">{{ARTICLE_H1}}</h1>
-
-                    <!-- BODY ARTIKEL -->
-                    <div class="post-details-text" id="article-body">
-                      {{ARTICLE_CONTENT}}
-
-                      <!-- Tags -->
-                      <div class="post-tags-area">{{TAGS_HTML}}</div>
-                    </div>
-                    <!-- END article-body -->
-
-                    <!-- ENGAGEMENT BAR -->
-                    <div class="engagement-bar">
-                      <span class="engagement-label"
-                        >Artikel ini bermanfaat? Beri tepukan!</span
-                      >
-                      <button
-                        class="blue-dialogika-btn"
-                        id="clapBtn"
-                        onclick="handleClap()"
-                      >
-                        <span class="clap-emoji">👏</span>
-                        <span class="clap-count" id="clapCount">0</span>
-                      </button>
-                      <button
-                        class="blue-dialogika-btn"
-                        onclick="handleShare()"
-                      >
-                        <i class="icofont-ui-copy"></i> Salin Link
-                      </button>
-                    </div>
-
-                    <!-- KEY TAKEAWAYS -->
-                    <div class="key-takeaways-section">
-                      <div class="kt-title">Key Takeaways</div>
-                      <ul>
-                        {{KEY_TAKEAWAYS_HTML}}
-                      </ul>
-                    </div>
-
-                    <!-- FAQ -->
-                    {{FAQ_HTML}}
-
-                    <!-- SOURCES -->
-                    {{SOURCES_HTML}}
-
-                    <!-- LATEST POST -->
-                    <div
-                      class="related-post-area section-space--pt_60"
-                      style="margin-bottom: 120px"
-                    >
-                      <div class="row">
-                        <div class="col-lg-8 col-7">
-                          <div class="section-title mb-30">
-                            <h3 class="title">Latest Post</h3>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-5">
-                          <div class="related-post-slider-navigation text-end">
-                            <button
-                              class="related-post-button-prev blue-dialogika-btn-circle"
-                            >
-                              <i class="icofont-long-arrow-left"></i>
-                            </button>
-                            <button
-                              class="related-post-button-next blue-dialogika-btn-circle"
-                            >
-                              <i class="icofont-long-arrow-right"></i>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="swiper-container related-post-slider-active">
-                        <div class="swiper-wrapper" id="latest-post-wrapper">
-                          <div class="swiper-slide">
-                            <div class="single-related-post">
-                              <div class="related-post-thum">
-                                <img
-                                  src="../assets/images/blog/01.jpg"
-                                  alt=""
-                                />
-                              </div>
-                              <div class="following-post-content">
-                                <div class="following-blog-post-top">
-                                  <div class="trending-blog-post-category">
-                                    <a href="#">Blog</a>
-                                  </div>
-                                  <div class="following-blog-post-author">
-                                    By <a href="#">Dialogika</a>
-                                  </div>
-                                </div>
-                                <h5 class="following-blog-post-title">
-                                  <a href="#">Related article placeholder</a>
-                                </h5>
-                                <div class="following-blog-post-meta">
-                                  <div class="post-meta-left-side">
-                                    <span class="post-date"
-                                      ><i class="icofont-ui-calendar"></i>
-                                      <a href="#">--</a></span
-                                    >
-                                    <span>10 min read</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- END Kolom Kiri -->
-
-              <!-- KOLOM KANAN — Sidebar -->
-              <div class="blog-details-col-4">
-                <div class="tgAbout-me">
-                  <div class="tgAbout-thumb">
-                    <img
-                      src="../assets/images/dialogikalogo.png"
-                      alt="Dialogika Logo"
-                      class="img-thumbnail"
-                      height="200"
-                      width="200"
-                    />
-                  </div>
-                  <div class="tgAbout-info">
-                    <p class="intro">Welcome to <b>Dialogika Blog</b></p>
-                    <span class="designation">Unleash Your Potential</span>
-                  </div>
-                  <div class="tgAbout-social">
-                    <a
-                      href="https://twitter.com/dialogika_co"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><i class="bi bi-twitter"></i
-                    ></a>
-                    <a
-                      href="https://facebook.com/dialogika.co"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><i class="bi bi-facebook"></i
-                    ></a>
-                    <a
-                      href="https://instagram.com/dialogika.co"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><i class="bi bi-instagram"></i
-                    ></a>
-                    <a
-                      href="https://youtube.com/@dialogika_co"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><i class="bi bi-youtube"></i
-                    ></a>
-                  </div>
-                </div>
-
-                <div class="blog-details-category-area mt-5">
-                  <a
-                    class="single-hero-category-item"
-                    href="../public-speaking/index.html"
-                  >
-                    <img
-                      src="../assets/images/catagory/public-speaking.png"
-                      alt="Public Speaking"
-                    />
-                    <div class="hero-category-inner-box">
-                      <h3 class="title">Public Speaking</h3>
-                      <button class="blue-dialogika-btn-circle">
-                        <i class="icon icofont-long-arrow-right"></i>
-                      </button>
-                    </div>
-                  </a>
-                  <a
-                    class="single-hero-category-item"
-                    href="../self-development/index.html"
-                  >
-                    <img
-                      src="../assets/images/catagory/self-development.png"
-                      alt="Self Development"
-                    />
-                    <div class="hero-category-inner-box">
-                      <h3 class="title">Self Development</h3>
-                      <button class="blue-dialogika-btn-circle">
-                        <i class="icon icofont-long-arrow-right"></i>
-                      </button>
-                    </div>
-                  </a>
-                  <a
-                    class="single-hero-category-item"
-                    href="../mental-health/index.html"
-                  >
-                    <img
-                      src="../assets/images/catagory/mental-health.png"
-                      alt="Mental Health"
-                    />
-                    <div class="hero-category-inner-box">
-                      <h3 class="title">Mental Health</h3>
-                      <button class="blue-dialogika-btn-circle">
-                        <i class="icon icofont-long-arrow-right"></i>
-                      </button>
-                    </div>
-                  </a>
-                  <a
-                    class="single-hero-category-item"
-                    href="../communication/index.html"
-                  >
-                    <img
-                      src="../assets/images/catagory/communication.png"
-                      alt="Communication"
-                    />
-                    <div class="hero-category-inner-box">
-                      <h3 class="title">Communication</h3>
-                      <button class="blue-dialogika-btn-circle">
-                        <i class="icon icofont-long-arrow-right"></i>
-                      </button>
-                    </div>
-                  </a>
-                </div>
-
-                <div class="stay-in-touch-area mt-5">
-                  <div class="section-title"><h3>Stay In Touch</h3></div>
-                  <div class="stay-in-touch-box">
-                    <div class="single-touch-col">
-                      <a
-                        href="https://www.instagram.com/dialogika.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch instagram"
-                        ><div class="touch-socail-icon">
-                          <i class="icofont-instagram"></i></div
-                      ></a>
-                    </div>
-                    <div class="single-touch-col">
-                      <a
-                        href="https://www.tiktok.com/@dialogika.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch tiktok"
-                        ><div class="touch-socail-icon">
-                          <i class="bi bi-tiktok"></i></div
-                      ></a>
-                    </div>
-                    <div class="single-touch-col">
-                      <a
-                        href="https://youtube.com/@dialogika_co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch youtube"
-                        ><div class="touch-socail-icon">
-                          <i class="icofont-youtube-play"></i></div
-                      ></a>
-                    </div>
-                    <div class="single-touch-col">
-                      <a
-                        href="https://www.linkedin.com/company/dialogika"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch linkedin"
-                        ><div class="touch-socail-icon">
-                          <i class="icofont-linkedin"></i></div
-                      ></a>
-                    </div>
-                    <div class="single-touch-col">
-                      <a
-                        href="https://www.facebook.com/dialogika.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch facebook"
-                        ><div class="touch-socail-icon">
-                          <i class="icofont-facebook"></i></div
-                      ></a>
-                    </div>
-                    <div class="single-touch-col">
-                      <a
-                        href="https://wa.me/+6285162992597"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="single-touch whatsapp"
-                        ><div class="touch-socail-icon">
-                          <i class="bi bi-whatsapp"></i></div
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="following-add-banner mt-5">
-                  <a href="#"
-                    ><img
-                      src="../assets/images/banners/home-following-banner.png"
-                      alt=""
-                  /></a>
-                </div>
-              </div>
-              <!-- END Kolom Kanan -->
-            </div>
-          </div>
-        </div>
-        <!-- Blog Details Wrapper End -->
-
-        <!-- Newsletter -->
-        <div
-          class="trending-topic-area section-space--ptb_80"
-          style="background-color: #f4f7ff"
-        >
-          <div class="container">
-            <div class="newsletter-subscribe-inner section-space--mt_80">
-              <div class="row align-items-center">
-                <div class="col-lg-3">
-                  <div class="section-title mb-4">
-                    <h3>Subscribe For Newsletter</h3>
-                  </div>
-                </div>
-                <div class="col-lg-9">
-                  <div class="newsletter-input-box">
-                    <input
-                      class="newsletter-input"
-                      type="text"
-                      placeholder="Enter your email"
-                    />
-                    <div class="button-box">
-                      <a href="#" class="blue-dialogika-btn">Subscribe Now</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="newsletter-inner-image">
-                <img
-                  class="newsletter-image-01"
-                  src="../assets/images/shap/1-newsletter.png"
-                  alt=""
-                />
-                <img
-                  class="newsletter-image-02"
-                  src="../assets/images/shap/2-newsletter.png"
-                  alt=""
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- Toast salin link -->
+    <div id="copy-toast" class="fixed bottom-6 right-6 z-[80] bg-navy-light text-on-primary px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" role="status" aria-live="polite">
+      <span class="material-symbols-outlined text-accent-yellow text-[20px]">check_circle</span>
+      <span class="font-heading text-headline-sm text-white">Link berhasil disalin ke clipboard!</span>
     </div>
 
-    <!--====== footer area ========-->
-    <main-footer></main-footer>
-    <!--====== End of footer area ========-->
-
-    <!-- Scroll Top -->
-    <a href="#" class="scroll-top blue-dialogika-btn-circle" id="scroll-top">
-      <i class="arrow-top icofont-swoosh-up"></i>
-      <i class="arrow-bottom icofont-swoosh-up"></i>
-    </a>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
-      <div class="mobile-menu-overlay__inner">
-        <div class="mobile-menu-overlay__header">
-          <div class="container-fluid">
-            <div class="row align-items-center">
-              <div class="col-md-6 col-8">
-                <div class="logo">
-                  <a href="../index.html"
-                    ><img
-                      src="../assets/images/logo/logo.png"
-                      class="img-fluid"
-                      alt=""
-                  /></a>
-                </div>
-              </div>
-              <div class="col-md-6 col-4">
-                <div class="mobile-menu-content text-end">
-                  <span
-                    class="mobile-navigation-close-icon"
-                    id="mobile-menu-close-trigger"
-                  ></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="mobile-menu-overlay__body">
-          <nav class="offcanvas-navigation">
-            <ul>
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="../index.html">Blog</a></li>
-              <li><a href="../about">About</a></li>
-              <li><a href="../shop">Shop</a></li>
-              <li><a href="../event/">Event</a></li>
-              <li><a href="../service/">Service</a></li>
-            </ul>
+    <main id="main-content" class="w-full bg-surface">
+      <!-- Breadcrumb -->
+      <section class="w-full bg-surface-container-low py-space-sm">
+        <div class="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-label-meta text-on-surface-variant overflow-x-auto whitespace-nowrap no-scrollbar">
+            <a class="hover:text-brand transition-colors flex items-center gap-1" href="https://www.dialogika.co/">
+              <span class="material-symbols-outlined text-[16px]">home</span><span>Beranda</span>
+            </a>
+            <span class="text-outline-variant">/</span>
+            <a class="hover:text-brand transition-colors" href="index.html">Artikel</a>
+            <span class="text-outline-variant">/</span>
+            <a class="text-brand font-semibold" href="{{CATEGORY_URL}}">{{BREADCRUMB_CATEGORY}}</a>
+            <span class="text-outline-variant">/</span>
+            <span class="text-navy-muted truncate max-w-[16rem] md:max-w-md">{{ARTICLE_H1}}</span>
           </nav>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <!-- Judul & info artikel -->
+      <header class="w-full bg-surface-card pt-space-xl pb-space-lg">
+        <div class="max-w-5xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex flex-col gap-space-md">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="{{CATEGORY_URL}}" class="bg-royal-blue-subtle text-brand text-label-pill uppercase px-3 py-1 rounded-lg hover:bg-brand hover:text-on-primary transition-colors">{{CATEGORY}}</a>
+            <span class="text-on-surface-variant text-label-meta flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-brand">schedule</span>
+              <span id="read-time-text">Menghitung...</span>
+            </span>
+          </div>
+          <h1 class="article-h1 font-heading text-headline-xl-mobile md:text-[40px] md:leading-[48px] font-bold text-on-surface tracking-tight">{{ARTICLE_H1}}</h1>
+          <p class="text-body-default md:text-body-lead text-on-surface-variant leading-relaxed">{{META_DESCRIPTION}}</p>
+          <div class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-2xl">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-12 h-12 rounded-full bg-royal-blue-subtle text-brand flex items-center justify-center font-bold text-lg shrink-0" data-author-initials="{{AUTHOR}}">DG</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-heading text-headline-sm font-bold text-on-surface">{{AUTHOR}}</span>
+                  <span class="bg-brand/10 text-brand text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[13px]">verified</span>Penulis Dialogika
+                  </span>
+                </div>
+                <span class="text-label-meta text-on-surface-variant">Dipublikasikan <time datetime="{{PUBLISHED_DATE_ISO}}">{{PUBLISHED_DATE_DISPLAY}}</time></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-clap aria-label="Beri apresiasi" class="group flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-card hover:bg-royal-blue-subtle text-on-surface hover:text-brand transition-all shadow-sm">
+                <span class="clap-icon material-symbols-outlined text-[20px] text-accent-yellow transition-transform" style="font-variation-settings: 'FILL' 1">recommend</span>
+                <span class="font-heading text-headline-sm font-bold text-brand" data-clap-count>0</span>
+                <span class="text-label-meta text-on-surface-variant hidden sm:inline">Apresiasi</span>
+              </button>
+              <button type="button" data-copy-link class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-card hover:bg-surface-container text-on-surface-variant hover:text-brand transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[19px]">link</span>
+                <span class="font-heading text-[13px] font-semibold">Salin Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Gambar featured -->
+      <section class="w-full bg-surface-card pb-space-xl">
+        <div class="max-w-5xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+          <div class="watermark-container rounded-3xl shadow-xl bg-surface-container">
+            <img src="{{FEATURED_IMAGE_URL}}" alt="{{FEATURED_IMAGE_ALT}}" width="1200" height="630" loading="eager" />
+            <a class="whatsapp-watermark" aria-label="WhatsApp +62 851 6299 2597" href="https://wa.me/+6285162992597" target="_blank" rel="noopener noreferrer">
+              <span class="wa-icon-wrap"><img src="../assets/images/icons/whatsapp.png" alt="WhatsApp" width="18" height="18" /></span>
+              <span class="wa-number">+62 851 6299 2597</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Isi + sidebar -->
+      <section class="w-full bg-surface py-space-xl">
+        <div class="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+            <article class="lg:col-span-8 flex flex-col gap-space-lg min-w-0">
+              <!-- Key Takeaways -->
+              <section class="key-takeaways-section bg-surface-card rounded-2xl p-space-lg shadow-sm" data-hide-if-empty=".kt-list">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-brand text-on-primary flex items-center justify-center shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-[22px]">lightbulb</span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-3 min-w-0">
+                    <span class="kt-title text-label-pill text-brand uppercase">Kunci Utama (Key Takeaways)</span>
+                    <ul class="kt-list">
+                        {{KEY_TAKEAWAYS_HTML}}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Isi artikel -->
+              <div class="bg-surface-card p-space-lg md:p-space-xl rounded-2xl shadow-sm flex flex-col gap-space-lg">
+                <div class="post-details-text article-content" id="article-body">
+                      {{ARTICLE_CONTENT}}
+                </div>
+                <!-- Tags -->
+                <div class="post-tags-area pt-space-md border-t border-border-subtle">{{TAGS_HTML}}</div>
+              </div>
+
+              <!-- Apresiasi -->
+              <div class="engagement-bar bg-surface-card rounded-2xl p-space-md shadow-sm flex flex-wrap items-center justify-between gap-space-sm">
+                <span class="engagement-label font-heading text-headline-sm text-on-surface">Artikel ini bermanfaat? Beri apresiasi!</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-clap aria-label="Beri apresiasi" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand hover:bg-royal-blue-hover text-on-primary transition-colors shadow-sm">
+                    <span class="clap-icon material-symbols-outlined text-[20px] text-accent-yellow transition-transform" style="font-variation-settings: 'FILL' 1">recommend</span>
+                    <span class="font-heading font-bold" data-clap-count>0</span>
+                  </button>
+                  <button type="button" data-copy-link class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-brand transition-colors">
+                    <span class="material-symbols-outlined text-[19px]">link</span>
+                    <span class="font-heading text-[13px] font-semibold">Salin Link</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- FAQ -->
+              {{FAQ_HTML}}
+
+              <!-- Sumber -->
+              {{SOURCES_HTML}}
+
+              <!-- Penulis -->
+              <div class="bg-surface-card p-space-lg rounded-2xl shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-space-md">
+                <span class="w-20 h-20 rounded-full bg-brand text-on-primary flex items-center justify-center font-bold text-2xl shrink-0 shadow-md" data-author-initials="{{AUTHOR}}">DG</span>
+                <div class="flex-1 text-center sm:text-left flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <h2 class="font-heading text-headline-md font-bold text-on-surface">{{AUTHOR}}</h2>
+                    <span class="bg-brand/10 text-brand text-xs font-bold px-2.5 py-0.5 rounded-full">Penulis Dialogika</span>
+                  </div>
+                  <p class="text-body-default text-on-surface-variant">Bagian dari tim Dialogika — sekolah public speaking untuk anak dan dewasa — yang membagikan insight praktis seputar komunikasi, public speaking, dan pengembangan diri.</p>
+                  <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                    <a class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-whatsapp text-white font-heading text-headline-sm font-bold shadow-sm hover:brightness-95 transition-all" href="https://wa.me/6285162992597" target="_blank" rel="noopener noreferrer"><svg class="w-[18px] h-[18px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M9.11 7.39c-.17 0-.43.07-.66.31-.23.25-.87.85-.87 2.07s.89 2.39 1.01 2.56c.13.17 1.74 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.17 1.56.1.48-.07 1.48-.61 1.69-1.19.2-.59.2-1.09.14-1.19-.06-.1-.21-.16-.44-.27-.23-.12-1.37-.68-1.58-.76-.21-.07-.36-.11-.51.13-.15.23-.58.74-.71.89-.13.14-.26.16-.48.05-.23-.12-.96-.36-1.84-1.14-.68-.6-1.14-1.35-1.27-1.58-.13-.22-.01-.35.1-.46.11-.1.24-.27.36-.41.12-.14.16-.25.24-.4.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.45-.37-.39-.51-.39h-.44c-.15 0-.39.06-.6.29"/></svg><span>Konsultasi Gratis</span></a>
+                    <a class="px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-heading text-headline-sm font-semibold transition-colors" href="index.html">Artikel Lainnya</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-40">
+              <div id="toc-box" class="bg-surface-card p-space-md rounded-2xl shadow-sm" hidden>
+                <div class="flex items-center justify-between pb-space-sm mb-space-xs">
+                  <span class="font-heading text-headline-sm font-bold text-on-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand text-[20px]">format_list_bulleted</span>
+                    <span>Daftar Isi Artikel</span>
+                  </span>
+                  <span class="text-[11px] font-bold text-navy-muted uppercase">Navigasi Cepat</span>
+                </div>
+                <nav id="toc-list" aria-label="Daftar isi" class="flex flex-col gap-1 text-body-small max-h-[45vh] overflow-y-auto"></nav>
+              </div>
+
+              <div class="relative bg-gradient-to-br from-brand to-royal-blue-hover text-on-primary p-space-md rounded-2xl shadow-md overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-accent-yellow text-on-surface text-[11px] font-bold uppercase tracking-wider">Kelas Dialogika</span>
+                  <span class="text-inverse-primary text-xs font-semibold">Online &amp; Offline</span>
+                </div>
+                <h3 class="font-heading text-headline-md font-bold text-white mb-2">Kuasai Panggung Nyata Bersama Mentor Dialogika</h3>
+                <p class="text-body-small text-on-primary-container mb-space-md">Latihan public speaking langsung dengan mentor: kelas tatap muka di beberapa kota atau kelas online interaktif.</p>
+                <a class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-whatsapp text-white font-heading text-headline-sm font-bold shadow-md hover:scale-[1.02] transition-transform" href="https://wa.me/6285162992597" target="_blank" rel="noopener noreferrer"><svg class="w-[18px] h-[18px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M9.11 7.39c-.17 0-.43.07-.66.31-.23.25-.87.85-.87 2.07s.89 2.39 1.01 2.56c.13.17 1.74 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.17 1.56.1.48-.07 1.48-.61 1.69-1.19.2-.59.2-1.09.14-1.19-.06-.1-.21-.16-.44-.27-.23-.12-1.37-.68-1.58-.76-.21-.07-.36-.11-.51.13-.15.23-.58.74-.71.89-.13.14-.26.16-.48.05-.23-.12-.96-.36-1.84-1.14-.68-.6-1.14-1.35-1.27-1.58-.13-.22-.01-.35.1-.46.11-.1.24-.27.36-.41.12-.14.16-.25.24-.4.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.45-.37-.39-.51-.39h-.44c-.15 0-.39.06-.6.29"/></svg><span>Konsultasi Gratis</span></a>
+              </div>
+
+              <div id="related-sidebar-box" class="bg-surface-card p-space-md rounded-2xl shadow-sm" hidden>
+                <h3 class="font-heading text-headline-sm font-bold text-on-surface mb-space-sm flex items-center gap-2">
+                  <span class="material-symbols-outlined text-brand text-[20px]">trending_up</span>
+                  <span>Artikel Pilihan Terkait</span>
+                </h3>
+                <div id="related-sidebar" class="flex flex-col gap-space-sm"></div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-2xl">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="material-symbols-outlined text-brand text-[22px]">mark_email_read</span>
+                  <h3 class="font-heading text-headline-sm font-bold text-on-surface">Dialogika Weekly</h3>
+                </div>
+                <p class="text-body-small text-on-surface-variant mb-space-sm">Tips komunikasi praktis langsung ke inbox, tanpa basa-basi.</p>
+                <form class="flex flex-col gap-2" data-newsletter-form>
+                  <label class="sr-only" for="newsletter-email">Alamat email</label>
+                  <input id="newsletter-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-card text-on-surface text-body-small focus:outline-none focus:ring-2 focus:ring-brand shadow-sm" />
+                  <button type="submit" class="w-full py-2.5 rounded-xl bg-brand hover:bg-royal-blue-hover text-on-primary font-heading text-headline-sm font-bold transition-colors shadow-sm">Berlangganan Gratis</button>
+                  <small role="status" aria-live="polite" class="text-body-small text-brand font-semibold"></small>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lanjutkan membaca -->
+      <section class="w-full bg-surface-card py-space-2xl">
+        <div class="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-xl">
+            <div>
+              <span class="text-label-pill text-brand uppercase tracking-wider">Rekomendasi Editor</span>
+              <h2 class="font-heading text-headline-xl-mobile md:text-headline-xl font-bold text-on-surface mt-1">Lanjutkan Membaca</h2>
+            </div>
+            <a id="related-more-link" class="inline-flex items-center gap-1.5 font-heading text-headline-sm font-bold text-brand hover:text-royal-blue-hover transition-colors" href="index.html">
+              <span data-label>Lihat Semua Artikel</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+          <div id="related-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop"></div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="w-full bg-navy-light py-space-2xl text-on-primary relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand/30 to-transparent pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop text-center relative z-10 flex flex-col items-center gap-space-md">
+          <span class="px-4 py-1.5 rounded-full bg-white/10 text-accent-yellow text-label-pill uppercase tracking-wider">Langkah Nyata Berikutnya</span>
+          <h2 class="font-heading text-[30px] leading-[38px] md:text-[44px] md:leading-[52px] font-extrabold text-white max-w-3xl">Jangan Hanya Membaca, Waktunya Praktik dan Kuasai Panggungmu!</h2>
+          <p class="text-body-default md:text-body-lead text-inverse-primary max-w-2xl">Naikkan level komunikasi bersama mentor Dialogika lewat kelas tatap muka atau sesi online interaktif.</p>
+          <div class="pt-space-sm flex flex-col sm:flex-row items-center gap-4">
+            <a class="px-8 py-3.5 rounded-xl bg-whatsapp text-white font-heading text-headline-sm font-bold shadow-xl hover:scale-105 transition-transform flex items-center gap-2" href="https://wa.me/6285162992597" target="_blank" rel="noopener noreferrer"><svg class="w-[18px] h-[18px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M9.11 7.39c-.17 0-.43.07-.66.31-.23.25-.87.85-.87 2.07s.89 2.39 1.01 2.56c.13.17 1.74 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.17 1.56.1.48-.07 1.48-.61 1.69-1.19.2-.59.2-1.09.14-1.19-.06-.1-.21-.16-.44-.27-.23-.12-1.37-.68-1.58-.76-.21-.07-.36-.11-.51.13-.15.23-.58.74-.71.89-.13.14-.26.16-.48.05-.23-.12-.96-.36-1.84-1.14-.68-.6-1.14-1.35-1.27-1.58-.13-.22-.01-.35.1-.46.11-.1.24-.27.36-.41.12-.14.16-.25.24-.4.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.45-.37-.39-.51-.39h-.44c-.15 0-.39.06-.6.29"/></svg><span>Konsultasi Gratis via WhatsApp</span></a>
+            <a class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-heading text-headline-sm font-semibold transition-colors" href="https://www.dialogika.co/program/" target="_blank" rel="noopener noreferrer">Lihat Program</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main-footer></main-footer>
 
     <!-- JS Libraries -->
     <script src="../assets/js/vendor/modernizr-2.8.3.min.js"></script>
@@ -1620,221 +333,6 @@
     <script src="../assets/js/plugins/ajax.mail.js"></script>
     <script src="../assets/js/headerfooter.js"></script>
     <script src="../assets/js/main.js"></script>
-
-    <!-- CUSTOM JS -->
-    <script>
-      window.addEventListener("scroll", function () {
-        var a = document.getElementById("article-body");
-        if (!a) return;
-        var s = window.scrollY || document.documentElement.scrollTop,
-          d = document.documentElement.scrollHeight - window.innerHeight,
-          p = d > 0 ? (s / d) * 100 : 0;
-        document.getElementById("reading-progress-bar").style.width =
-          Math.min(p, 100) + "%";
-      });
-      (function () {
-        var b = document.getElementById("article-body");
-        if (!b) return;
-        var w = b.innerText.trim().split(/\s+/).filter(Boolean).length,
-          m = Math.max(1, Math.ceil(w / 250)),
-          e = document.getElementById("read-time-text");
-        if (e) e.textContent = m + " menit baca";
-      })();
-      var clapCount = 0,
-        maxClaps = 50;
-      function handleClap() {
-        if (clapCount >= maxClaps) return;
-        clapCount++;
-        document.getElementById("clapCount").textContent = clapCount;
-        var b = document.getElementById("clapBtn");
-        b.classList.add("clapped");
-        var e = b.querySelector(".clap-emoji");
-        e.style.transform = "scale(1.5)";
-        setTimeout(function () {
-          e.style.transform = "scale(1)";
-        }, 150);
-      }
-      function handleShare() {
-        var u = window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(u).then(showCopyToast);
-        } else {
-          var e = document.createElement("textarea");
-          e.value = u;
-          e.style.position = "fixed";
-          e.style.opacity = "0";
-          document.body.appendChild(e);
-          e.select();
-          document.execCommand("copy");
-          document.body.removeChild(e);
-          showCopyToast();
-        }
-      }
-      function showCopyToast() {
-        var t = document.getElementById("copyToast");
-        t.classList.add("show");
-        setTimeout(function () {
-          t.classList.remove("show");
-        }, 2500);
-      }
-      function toggleFaq(btn) {
-        var a = btn.nextElementSibling,
-          o = a.classList.contains("open");
-        document.querySelectorAll(".faq-item").forEach(function (i) {
-          var fa = i.querySelector(".faq-answer"),
-            fq = i.querySelector(".faq-question");
-          if (fa && fa.classList.contains("open")) fa.classList.remove("open");
-          if (fq && fq.classList.contains("open")) fq.classList.remove("open");
-          if (fa) fa.style.maxHeight = "0px";
-        });
-        if (!o) {
-          a.classList.add("open");
-          btn.classList.add("open");
-          a.style.maxHeight = a.scrollHeight + "px";
-        } else {
-          a.classList.remove("open");
-          btn.classList.remove("open");
-          a.style.maxHeight = "0px";
-        }
-      }
-      document.querySelectorAll(".watermark-container").forEach(function (el) {
-        el.addEventListener("contextmenu", function (e) {
-          e.preventDefault();
-        });
-      });
-
-      // =============================================
-      // LATEST POST — populate from articles.json
-      // =============================================
-      (function () {
-        // slug of the article currently being viewed (excluded from the list)
-        var CURRENT_SLUG = "{{SLUG}}";
-
-        var MONTHS_ID = {
-          jan: 0,
-          feb: 1,
-          mar: 2,
-          apr: 3,
-          mei: 4,
-          jun: 5,
-          jul: 6,
-          agu: 7,
-          sep: 8,
-          okt: 9,
-          nov: 10,
-          des: 11,
-        };
-
-        function parseIndoDate(str) {
-          var parts = String(str).trim().split(/\s+/);
-          var day = parseInt(parts[0], 10) || 1;
-          var monthKey = (parts[1] || "").toLowerCase().slice(0, 3);
-          var month = MONTHS_ID.hasOwnProperty(monthKey)
-            ? MONTHS_ID[monthKey]
-            : 0;
-          var year = parseInt(parts[2], 10) || 1970;
-          return new Date(year, month, day).getTime();
-        }
-
-        function escapeHtml(str) {
-          var A = String.fromCharCode(38);
-          return String(str)
-            .replace(/&/g, A + "amp;")
-            .replace(/</g, A + "lt;")
-            .replace(/>/g, A + "gt;")
-            .replace(/"/g, A + "quot;")
-            .replace(/'/g, A + "#039;");
-        }
-
-        function initSwiper() {
-          if (typeof Swiper === "undefined") return;
-          var el = document.querySelector(".related-post-slider-active");
-          if (!el) return;
-          if (el.swiper) {
-            el.swiper.destroy(true, true);
-          }
-          new Swiper(".related-post-slider-active", {
-            slidesPerView: 1,
-            spaceBetween: 24,
-            navigation: {
-              nextEl: ".related-post-button-next",
-              prevEl: ".related-post-button-prev",
-            },
-            breakpoints: {
-              576: { slidesPerView: 2 },
-              992: { slidesPerView: 2 },
-            },
-          });
-        }
-
-        var wrapper = document.getElementById("latest-post-wrapper");
-        if (!wrapper) return;
-
-        fetch("../assets/data/articles.json")
-          .then(function (response) {
-            return response.json();
-          })
-          .then(function (articles) {
-            if (!articles || !articles.length) return;
-
-            var posts = articles
-              .filter(function (p) {
-                return p.slug !== CURRENT_SLUG;
-              })
-              .sort(function (a, b) {
-                return parseIndoDate(b.date) - parseIndoDate(a.date);
-              });
-
-            if (!posts.length) return;
-
-            wrapper.innerHTML = posts
-              .map(function (p) {
-                return (
-                  '<div class="swiper-slide">' +
-                  '<div class="single-related-post">' +
-                  '<div class="related-post-thum">' +
-                  '<a href="' +
-                  escapeHtml(p.url) +
-                  '"><img src="' +
-                  escapeHtml(p.image) +
-                  '" alt="' +
-                  escapeHtml(p.title) +
-                  '" loading="lazy" /></a>' +
-                  "</div>" +
-                  '<div class="following-post-content">' +
-                  '<div class="following-blog-post-top">' +
-                  '<div class="trending-blog-post-category">' +
-                  '<a href="../' + String(p.category).toLowerCase().replace(/ /g, '-') + '/index.html">' +
-                  escapeHtml(p.category) +
-                  "</a>" +
-                  "</div>" +
-                  "</div>" +
-                  '<h5 class="following-blog-post-title">' +
-                  '<a href="' +
-                  escapeHtml(p.url) +
-                  '">' +
-                  escapeHtml(p.title) +
-                  "</a>" +
-                  "</h5>" +
-                  '<div class="following-blog-post-meta">' +
-                  '<div class="post-meta-left-side">' +
-                  '<span class="post-date">' +
-                  '<i class="icofont-ui-calendar"></i> ' +
-                  escapeHtml(p.date) +
-                  "</span>" +
-                  "</div>" +
-                  "</div>" +
-                  "</div>" +
-                  "</div>" +
-                  "</div>"
-                );
-              })
-              .join("");
-
-            initSwiper();
-          })
-          .catch(function () {});
-      })();
-    </script>
+    <script src="../assets/js/article-v2.js"></script>
   </body>
 </html>

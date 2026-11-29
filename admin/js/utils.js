@@ -52,6 +52,18 @@
      * Strip all HTML tags and return plain text.
      */
     stripHtml: function (html) {
+      /* Dipakai juga di Node (scripts/generate-article.js) yang tidak punya DOM */
+      if (typeof document === "undefined") {
+        return String(html || "")
+          .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/&nbsp;/g, " ")
+          .replace(/&amp;/g, "&")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'");
+      }
       var tmp = document.createElement("div");
       tmp.innerHTML = html;
       return tmp.textContent || tmp.innerText || "";
@@ -79,7 +91,7 @@
      * "2023-08-15" → "15 Agustus 2023"
      */
     formatDate: function (isoString) {
-      if (!isoString) return "";
+      if (!isoString || isoString.indexOf("-") === -1) return "";
       var months = [
         "Januari", "Februari", "Maret", "April", "Mei", "Juni",
         "Juli", "Agustus", "September", "Oktober", "November", "Desember",
