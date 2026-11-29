@@ -292,30 +292,142 @@
           .replace(/^-+|-+$/g, "") ||
         "penulis-" + Date.now();
       return ready().then(function (s) {
-        return s.db
-          .collection("authors")
-          .doc(id)
-          .set(
-            {
-              name: name,
-              email: (author.email || "").trim(),
-              role: (author.role || "Penulis").trim(),
-              bio: (author.bio || "").trim(),
-              photoURL: (author.photoURL || "").trim(),
-              active: author.active !== false,
-              updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            },
-            { merge: true }
-          )
-          .then(function () {
-            return id;
-          });
+        var publicProfile = {
+          name: name,
+          role: (author.role || "Penulis").trim(),
+          bio: (author.bio || "").trim(),
+          photoURL: (author.photoURL || "").trim(),
+          active: author.active !== false,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        };
+        return Promise.all([
+          s.db
+            .collection("authors")
+            .doc(id)
+            .set(
+              Object.assign({ email: (author.email || "").trim() }, publicProfile),
+              { merge: true }
+            ),
+          s.db
+            .collection("author_profiles")
+            .doc(id)
+            .set(publicProfile, { merge: true }),
+        ]).then(function () {
+          return id;
+        });
       });
     },
 
     deleteAuthor: function (id) {
       return ready().then(function (s) {
-        return s.db.collection("authors").doc(String(id)).delete();
+        return Promise.all([
+          s.db.collection("authors").doc(String(id)).delete(),
+          s.db.collection("author_profiles").doc(String(id)).delete(),
+        ]);
+      });
+    },
+
+    /** Cari profil publik penulis berdasarkan nama (untuk foto profil di artikel). */
+    getAuthorByName: function (name) {
+      var clean = String(name || "").trim();
+      if (!clean) return Promise.resolve(null);
+      var slugId = clean
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+      function findInCollection(db, colName) {
+        return db
+          .collection(colName)
+          .doc(slugId || "_")
+          .get()
+          .then(function (doc) {
+            if (doc.exists) return doc.data() || null;
+            return db
+              .collection(colName)
+              .where("name", "==", clean)
+              .limit(1)
+              .get()
+              .then(function (snap) {
+                if (snap.empty) return null;
+                return snap.docs[0].data() || null;
+              });
+          });
+      }
+
+      return ready().then(function (s) {
+        return findInCollection(s.db, "author_profiles")
+          .catch(function () { return null; })
+          .then(function (profile) {
+            if (profile && profile.photoURL) return profile;
+            return findInCollection(s.db, "authors").catch(function () {
+              return profile;
+            });
+          });
+      });
+    },
+
+    /** Ambil total clap artikel dari `article_claps/{slug}`. */
+    getClaps: function (slug) {
+      if (!slug) return Promise.resolve(0);
+      return ready()
+        .then(function (s) {
+          return s.db.collection("article_claps").doc(String(slug)).get();
+        })
+        .then(function (doc) {
+          if (!doc.exists) return 0;
+          var count = Number((doc.data() || {}).count || 0);
+          return isNaN(count) || count < 0 ? 0 : count;
+        });
+    },
+
+    /** Tambah/kurangi clap artikel secara atomik di `article_claps/{slug}`. */
+    incrementClap: function (slug, delta) {
+      if (!slug) return Promise.reject(new Error("Slug artikel kosong."));
+      var step = Number(delta || 0);
+      if (!step) return BlogDB.getClaps(slug);
+      return ready().then(function (s) {
+        var ref = s.db.collection("article_claps").doc(String(slug));
+        return ref
+          .set(
+            {
+              count: firebase.firestore.FieldValue.increment(step),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            },
+            { merge: true }
+          )
+          .then(function () {
+            return ref.get();
+          })
+          .then(function (doc) {
+            var count = Number(((doc.exists && doc.data()) || {}).count || 0);
+            return isNaN(count) || count < 0 ? 0 : count;
+          });
+      });
+    },
+
+    /** Simpan email subscriber newsletter ke `newsletter_subscribers`. */
+    subscribeNewsletter: function (email, sourceSlug) {
+      var clean = String(email || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+        return Promise.reject(new Error("Format alamat email tidak valid."));
+      }
+      var docId = clean.replace(/[^a-z0-9._-]/g, "_");
+      return ready().then(function (s) {
+        return s.db
+          .collection("newsletter_subscribers")
+          .doc(docId)
+          .set(
+            {
+              email: clean,
+              sourceSlug: String(sourceSlug || ""),
+              subscribedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            },
+            { merge: true }
+          )
+          .then(function () {
+            return clean;
+          });
       });
     },
 

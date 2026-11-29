@@ -151,23 +151,11 @@
     el.textContent = ((parts[0] || "D")[0] + (parts.length > 1 ? parts[parts.length - 1][0] : (parts[0] || "G")[1] || "")).toUpperCase();
   });
 
-  /* ---------- Clap ---------- */
-  var clapCount = 0;
-  var MAX_CLAPS = 50;
+  /* ---------- Clap ----------
+     Ditangani oleh DialogikaBlogFirebase di bagian bawah file. */
   function handleClap() {
-    if (clapCount >= MAX_CLAPS) return;
-    clapCount++;
-    document.querySelectorAll("[data-clap-count]").forEach(function (el) {
-      el.textContent = clapCount;
-    });
-    document.querySelectorAll("[data-clap]").forEach(function (btn) {
-      btn.classList.add("bg-royal-blue-subtle", "text-brand");
-      var icon = btn.querySelector(".clap-icon");
-      if (icon) {
-        icon.style.transform = "scale(1.35)";
-        setTimeout(function () { icon.style.transform = ""; }, 160);
-      }
-    });
+    var btn = document.querySelector("[data-clap]");
+    if (btn) btn.click();
   }
 
   /* ---------- Salin link + toast ---------- */
@@ -201,7 +189,6 @@
   document.addEventListener("click", function (event) {
     var t = event.target;
     if (!t || !t.closest) return;
-    if (t.closest("[data-clap]")) handleClap();
     if (t.closest("[data-copy-link]")) handleShare();
   });
 
@@ -375,13 +362,27 @@
     if (label) label.textContent = "Lihat Semua Artikel " + currentCategory;
   }
 
-  /* ---------- Newsletter ---------- */
-  document.querySelectorAll("[data-newsletter-form]").forEach(function (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var status = form.querySelector("[role=status]");
-      if (status) status.textContent = "Terima kasih! Pendaftaran newsletter akan segera tersedia.";
-      form.reset();
+  /* ---------- Clap, Newsletter, & Foto Penulis (Firebase) ---------- */
+  var authorAvatarEl = document.querySelector("[data-author-initials]");
+  var authorNameV2 = authorAvatarEl ? (authorAvatarEl.getAttribute("data-author-initials") || "").trim() : "";
+  var baseJsV2 = document.currentScript && document.currentScript.src
+    ? document.currentScript.src.replace(/[^/]+$/, "")
+    : "../assets/js/";
+  var fbBridgeV2 = document.createElement("script");
+  fbBridgeV2.src = baseJsV2 + "blog-firebase.js";
+  fbBridgeV2.onload = function () {
+    if (!window.DialogikaBlogFirebase) return;
+    window.DialogikaBlogFirebase.init({
+      slug: SLUG,
+      authorName: authorNameV2,
+      avatarSelector: "[data-author-initials]",
+      clapBtnSelector: "[data-clap]",
+      clapCountSelector: "[data-clap-count]",
+      activeClass: "text-brand",
+      maxClaps: 50,
+      toggleMode: false,
+      newsletterFormSelector: "[data-newsletter-form]",
     });
-  });
+  };
+  document.head.appendChild(fbBridgeV2);
 })();

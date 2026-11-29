@@ -72,28 +72,28 @@
     }, 2800);
   }
 
-  // ---------- Clap (tersimpan per artikel di browser) ----------
-  var clapKey = "dialogika-clap-" + CURRENT_SLUG;
-  var clapped = false;
-  try { clapped = localStorage.getItem(clapKey) === "1"; } catch (e) {}
-  var clapBtns = document.querySelectorAll(".clap-btn");
-  function renderClap() {
-    clapBtns.forEach(function (b) {
-      var c = b.querySelector(".clap-count");
-      if (c) c.textContent = clapped ? "1" : "0";
-      b.classList.toggle("bg-royal-blue-subtle", clapped);
-      b.classList.toggle("text-primary", clapped);
-      b.setAttribute("aria-pressed", String(clapped));
+  // ---------- Clap, Newsletter, & Foto Penulis (Firebase) ----------
+  var baseJs = document.currentScript && document.currentScript.src
+    ? document.currentScript.src.replace(/[^/]+$/, "")
+    : "../assets/js/";
+  var fbBridge = document.createElement("script");
+  fbBridge.src = baseJs + "blog-firebase.js";
+  fbBridge.onload = function () {
+    if (!window.DialogikaBlogFirebase) return;
+    window.DialogikaBlogFirebase.init({
+      slug: CURRENT_SLUG,
+      authorName: authorEl ? authorEl.textContent.trim() : "",
+      avatarSelector: ".author-initials",
+      clapBtnSelector: ".clap-btn",
+      clapCountSelector: ".clap-count",
+      activeClass: "text-primary",
+      maxClaps: 1,
+      toggleMode: true,
+      newsletterFormSelector: "#newsletter-form",
+      onToast: showToast,
     });
-  }
-  clapBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      clapped = !clapped;
-      try { localStorage.setItem(clapKey, clapped ? "1" : "0"); } catch (e) {}
-      renderClap();
-    });
-  });
-  renderClap();
+  };
+  document.head.appendChild(fbBridge);
 
   // ---------- Copy link ----------
   function fallbackCopy(text) {
@@ -119,15 +119,7 @@
     });
   });
 
-  // ---------- Newsletter ----------
-  var nf = $("newsletter-form");
-  if (nf) {
-    nf.addEventListener("submit", function (e) {
-      e.preventDefault();
-      nf.reset();
-      showToast("Terima kasih! Kamu sudah terdaftar di newsletter.");
-    });
-  }
+  // Newsletter ditangani oleh DialogikaBlogFirebase di atas.
 
   // ---------- Scroll top ----------
   var st = $("scroll-top");
